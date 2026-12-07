@@ -88,8 +88,18 @@
   .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
   .hero-ctas .btn-outline { border-color: var(--cream); color: var(--cream); }
   .deadline { margin-top: 26px; font-size: 15px; opacity: .8; }
-  .hero-tree { position: absolute; right: -60px; bottom: -40px; width: 460px; height: 460px; opacity: .09; z-index: 0; }
-  @media (max-width: 760px) { .hero-tree { width: 300px; height: 300px; right: -80px; } }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 70% at 88% 18%, rgba(130,151,60,.22), transparent 70%),
+      radial-gradient(ellipse 55% 60% at 0% 100%, rgba(255,255,255,.06), transparent 70%);
+  }
+  .hero-sprig { position: absolute; right: 2%; top: 50%; transform: translateY(-50%); width: 420px; height: auto; z-index: 0; pointer-events: none; }
+  .hero-sprig g { fill: rgba(168,189,98,.10); stroke: rgba(168,189,98,.55); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .hero-sprig .stem { fill: none; stroke-width: 1.8; }
+  .hero-sprig .vein { fill: none; stroke-width: .9; opacity: .7; }
+  @media (max-width: 960px) { .hero-sprig { width: 300px; right: -60px; opacity: .6; } }
+  @media (max-width: 760px) { .hero-sprig { width: 240px; right: -90px; top: auto; bottom: -40px; transform: none; opacity: .45; } }
 
   /* ---------- Sections ---------- */
   section { padding: 80px 0; }
@@ -216,16 +226,6 @@
 </head>
 <body>
 
-<!-- Reusable tree glyph -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="tree" viewBox="0 0 64 64">
-    <circle cx="32" cy="22" r="14" fill="currentColor"/>
-    <circle cx="20" cy="30" r="10" fill="currentColor"/>
-    <circle cx="44" cy="30" r="10" fill="currentColor"/>
-    <rect x="29" y="34" width="6" height="22" rx="2" fill="currentColor"/>
-    <rect x="16" y="55" width="32" height="3" rx="1.5" fill="currentColor"/>
-  </symbol>
-</svg>
 
 <header class="topbar">
   <div class="wrap">
@@ -243,7 +243,7 @@
 
   <!-- ===================== HERO ===================== -->
   <div class="hero">
-    <svg class="hero-tree" aria-hidden="true"><use href="#tree"/></svg>
+    <svg class="hero-sprig" viewBox="0 0 480 600" aria-hidden="true" focusable="false"><g><path d="M40 560 Q150 250 420 40" class="stem"/><path d="M68.7 487.0 Q86.6 461.8 121.4 469.4 Q98.2 496.3 68.7 487.0Z"/><path d="M68.7 487.0 L111.9 472.5" class="vein"/><path d="M96.1 428.4 Q71.1 412.3 76.7 378.5 Q103.8 399.6 96.1 428.4Z"/><path d="M96.1 428.4 L80.2 387.5" class="vein"/><path d="M126.8 371.8 Q146.0 350.6 177.2 361.2 Q152.9 383.6 126.8 371.8Z"/><path d="M126.8 371.8 L168.1 363.1" class="vein"/><path d="M160.6 317.2 Q139.4 299.8 148.2 269.3 Q170.7 291.6 160.6 317.2Z"/><path d="M160.6 317.2 L150.4 278.0" class="vein"/><path d="M197.7 264.6 Q217.5 247.2 244.9 260.4 Q220.3 278.2 197.7 264.6Z"/><path d="M197.7 264.6 L236.4 261.1" class="vein"/><path d="M237.9 214.0 Q220.4 195.8 231.7 169.1 Q249.9 191.8 237.9 214.0Z"/><path d="M237.9 214.0 L232.8 177.1" class="vein"/><path d="M281.3 165.4 Q301.2 151.7 324.7 166.5 Q300.5 180.1 281.3 165.4Z"/><path d="M281.3 165.4 L316.9 166.3" class="vein"/><path d="M328.0 118.8 Q314.0 100.6 327.0 77.5 Q341.1 99.9 328.0 118.8Z"/><path d="M328.0 118.8 L327.2 84.9" class="vein"/><path d="M367.6 83.0 Q387.0 72.3 407.0 87.9 Q383.7 98.1 367.6 83.0Z"/><path d="M367.6 83.0 L399.9 87.0" class="vein"/><path d="M403.9 52.7 Q409.8 31.3 435.1 27.6 Q426.1 51.6 403.9 52.7Z"/><path d="M403.9 52.7 L429.5 32.2" class="vein"/></g></svg>
     <div class="wrap">
       <div class="eyebrow">Year-end giving 2026</div>
       <h1>For every student, every year.</h1>
