@@ -117,7 +117,19 @@
   .give-main p { opacity: .85; margin: 0; max-width: 56ch; }
   @media (max-width: 760px) { .give-main { grid-template-columns: 1fr; padding: 28px; } }
 
-  .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  /* 3 + 2 layout: six-column grid, top row thirds, bottom row halves */
+  .ways { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .ways > .way { grid-column: span 2; }
+  .ways > .way:nth-child(n+4) { grid-column: span 3; }
+  @media (max-width: 980px) {
+    .ways { grid-template-columns: repeat(2, 1fr); }
+    .ways > .way, .ways > .way:nth-child(n+4) { grid-column: span 1; }
+    .ways > .way:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 600px) {
+    .ways { grid-template-columns: 1fr; }
+    .ways > .way:last-child { grid-column: auto; }
+  }
   .way {
     background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 26px; display: flex; flex-direction: column;
