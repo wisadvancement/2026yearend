@@ -149,26 +149,33 @@
   .timing strong { font-family: "Poppins", sans-serif; }
 
   /* ---------- First-half report ---------- */
-  .progress-card { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; margin-bottom: 24px; }
-  .progress-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  .progress-top .big { font-family: "Poppins", sans-serif; font-size: clamp(30px, 5vw, 44px); font-weight: 700; }
-  .progress-top .of { color: var(--muted); }
-  .bar { height: 14px; background: var(--cream-2); border-radius: 999px; overflow: hidden; }
-  .bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--green), var(--green-light)); border-radius: 999px; width: 0; transition: width 1.2s ease; }
-  .progress-note { font-size: 14px; color: var(--muted); margin-top: 10px; }
+  .scoreboard {
+    background: var(--navy); color: var(--cream); border-radius: var(--radius);
+    display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; overflow: hidden; margin-bottom: 36px;
+  }
+  .sb-total { padding: 32px; background: linear-gradient(150deg, var(--navy-2), var(--navy)); display: flex; flex-direction: column; justify-content: center; }
+  .sb-kicker { font-family: "Poppins", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--green-light); margin-bottom: 6px; }
+  .sb-amount { font-family: "Poppins", sans-serif; font-size: clamp(36px, 5vw, 50px); font-weight: 700; line-height: 1.05; }
+  .sb-note { font-size: 13.5px; opacity: .7; margin: 10px 0 0; line-height: 1.45; }
+  .sb-stats { display: grid; grid-template-columns: 1fr 1fr; }
+  .sb-stat { display: flex; gap: 14px; align-items: center; padding: 20px 24px; border-left: 1px solid rgba(250,247,242,.12); }
+  .sb-stat:nth-child(-n+2) { border-bottom: 1px solid rgba(250,247,242,.12); }
+  .sb-icon { width: 44px; height: 44px; border-radius: 50%; background: rgba(168,189,98,.16); display: grid; place-items: center; flex: none; }
+  .sb-icon svg, .hl-icon svg { width: 22px; height: 22px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sb-icon svg { stroke: var(--green-light); }
+  .sb-num { font-family: "Poppins", sans-serif; font-size: 28px; font-weight: 700; line-height: 1.1; display: block; }
+  .sb-label { font-size: 14.5px; opacity: .8; line-height: 1.35; display: block; }
+  .sb-label b { color: var(--green-light); font-weight: 600; opacity: 1; }
+  @media (max-width: 860px) { .scoreboard { grid-template-columns: 1fr; } .sb-stat:first-child, .sb-stat:nth-child(2) { border-top: 1px solid rgba(250,247,242,.12); } }
+  @media (max-width: 520px) { .sb-stats { grid-template-columns: 1fr; } .sb-stat { border-left: 0; border-bottom: 1px solid rgba(250,247,242,.12); } .sb-stat:last-child { border-bottom: 0; } }
 
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 48px; }
-  .stat { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-  .stat-num { font-size: 34px; font-weight: 700; display: block; line-height: 1.1; margin-bottom: 6px; }
-  .stat-label { color: var(--muted); font-size: 15px; }
-
-  .stories { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-  .story { border-radius: var(--radius); overflow: hidden; background: var(--cream); border: 1px solid var(--line); }
-  .story .img { aspect-ratio: 16/10; background: var(--cream-2); display: grid; place-items: center; color: var(--muted); font-size: 14px; }
-  .story .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .story .body { padding: 22px; }
-  .story h3 { font-size: 19px; font-weight: 600; }
-  .story p { color: var(--muted); font-size: 15.5px; margin: 0; }
+  .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .hl { display: flex; gap: 14px; align-items: flex-start; }
+  .hl-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--green-tint); display: grid; place-items: center; flex: none; }
+  .hl-icon svg { stroke: var(--green-dark); }
+  .hl h3 { font-size: 17px; font-weight: 600; margin: 2px 0 4px; }
+  .hl p { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0; }
+  @media (max-width: 860px) { .highlights { grid-template-columns: 1fr; gap: 20px; } }
 
   .ahead {
     margin-top: 48px; background: var(--navy); color: var(--cream); border-radius: var(--radius);
@@ -340,42 +347,26 @@
       <div class="sec-head">
         <div class="eyebrow">2026–27 first-half report</div>
         <h2>What your gifts have done since July</h2>
-        <p>The Annual Fund reaches every one of WIS’s 903 students, from 114 countries, on both campuses. Halfway through the year, here’s where it stands and what it’s already made possible.</p>
+        <p>The Annual Fund reaches all 903 WIS students, from 114 countries, on both campuses. Here’s the first half at a glance.</p>
       </div>
-      <div class="progress-card">
-        <div class="progress-top" style="justify-content:flex-start;gap:12px">
-          <span class="big">$748,035</span>
-          <span class="of">raised since July 1</span>
+      <div class="scoreboard">
+        <div class="sb-total">
+          <span class="sb-kicker">Raised since July 1</span>
+          <span class="sb-amount">$748,035</span>
+          <p class="sb-note">Annual Fund, Fund-A-Student and gala gifts and pledges, as of December 16. Parent participation as of November 30.</p>
         </div>
-        <p class="progress-note">As of December 16, 2026. Annual Fund, Fund-A-Student and gala gifts and pledges. Parent participation as of October 31.</p>
+        <div class="sb-stats">
+          <div class="sb-stat"><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg></span><span><span class="sb-num">555</span><span class="sb-label">donors so far · <b>+146</b> vs. last year</span></span></div>
+          <div class="sb-stat"><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></span><span><span class="sb-num">57%</span><span class="sb-label">of parents have given · <b>up from 46%</b></span></span></div>
+          <div class="sb-stat"><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></span><span><span class="sb-num">84</span><span class="sb-label">faculty and staff donors</span></span></div>
+          <div class="sb-stat"><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/></svg></span><span><span class="sb-num">415</span><span class="sb-label">of last year’s donors already back</span></span></div>
+        </div>
       </div>
 
-      <div class="stats">
-        <div class="stat"><span class="stat-num">555</span><span class="stat-label">donors so far — 146 more than this time last year</span></div>
-        <div class="stat"><span class="stat-num">56%</span><span class="stat-label">of current parents have given — up from 23% at this point last year</span></div>
-        <div class="stat"><span class="stat-num">84</span><span class="stat-label">faculty and staff donors</span></div>
-        <div class="stat"><span class="stat-num">415</span><span class="stat-label">of last year’s donors have already given again</span></div>
-      </div>
-
-      <div class="stories">
-        <article class="story">
-          <div class="body">
-            <h3>An award-winning Model UN delegation</h3>
-            <p>Our Middle School Model UN team won the Outstanding Small Delegation Award at the Greater Washington Conference on International Affairs on December 5. Five Grade 8 students earned individual honors, including Best Delegate — only the second delegation-wide award in WIS history.</p>
-          </div>
-        </article>
-        <article class="story">
-          <div class="body">
-            <h3>Teachers learning to teach writing differently</h3>
-            <p>Primary faculty spent a week in November with inquiry-based writing expert Tonya Gilchrist — co-teaching mini lessons, reworking curriculum with coordinators and sharpening what students should learn at each grade.</p>
-          </div>
-        </article>
-        <article class="story">
-          <div class="body">
-            <h3>Five scientists, five medals</h3>
-            <p>Five Grade 7 students competed in the NEO Science Olympiad and came home with one silver and four bronze medals. All five qualified for the Grand Finals in Orlando in February.</p>
-          </div>
-        </article>
+      <div class="highlights">
+        <article class="hl"><span class="hl-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span><div><h3>Award-winning diplomats</h3><p>Middle School Model UN won the Outstanding Small Delegation Award at the Greater Washington Conference on December 5 — plus five individual honors, including Best Delegate.</p></div></article>
+        <article class="hl"><span class="hl-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg></span><div><h3>Sharper writing instruction</h3><p>Primary teachers spent a week with inquiry-based writing expert Tonya Gilchrist, co-teaching lessons and reworking curriculum.</p></div></article>
+        <article class="hl"><span class="hl-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><div><h3>Five medals in science</h3><p>Five Grade 7 students won one silver and four bronze at the NEO Science Olympiad. All five advance to the Grand Finals in February.</p></div></article>
       </div>
 
       <div class="ahead">
@@ -506,22 +497,6 @@
 </footer>
 
 <script>
-  (function () {
-    var card = document.getElementById('progress');
-    if (!card) return;
-    var raised = parseFloat(card.dataset.raised) || 0;
-    var goal = parseFloat(card.dataset.goal) || 1;
-    var pct = Math.min(100, Math.round((raised / goal) * 100));
-    var bar = card.querySelector('.bar');
-    var fill = bar.querySelector('span');
-    bar.setAttribute('aria-valuenow', pct);
-    var set = function () { fill.style.width = pct + '%'; };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e, o) {
-        if (e[0].isIntersecting) { set(); o.disconnect(); }
-      }, { threshold: 0.4 }).observe(card);
-    } else { set(); }
-  })();
 </script>
 </body>
 </html>
