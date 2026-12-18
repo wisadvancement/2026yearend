@@ -94,12 +94,24 @@
       radial-gradient(ellipse 60% 70% at 88% 18%, rgba(130,151,60,.22), transparent 70%),
       radial-gradient(ellipse 55% 60% at 0% 100%, rgba(255,255,255,.06), transparent 70%);
   }
-  .hero-sprig { position: absolute; right: 2%; top: 50%; transform: translateY(-50%); width: 420px; height: auto; z-index: 0; pointer-events: none; }
-  .hero-sprig .st { fill: none; stroke: rgba(168,189,98,.55); stroke-width: 1.2; stroke-linecap: round; }
-  .hero-sprig .lf { fill: url(#lfg); stroke: rgba(168,189,98,.6); stroke-width: .9; stroke-linejoin: round; }
-  .hero-sprig .vn { fill: none; stroke: rgba(168,189,98,.4); stroke-width: .6; stroke-linecap: round; }
-  @media (max-width: 960px) { .hero-sprig { width: 300px; right: -60px; opacity: .6; } }
-  @media (max-width: 760px) { .hero-sprig { width: 240px; right: -90px; top: auto; bottom: -40px; transform: none; opacity: .45; } }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 64px; align-items: stretch; }
+  .hero-copy { align-self: center; }
+  .hero-figure { position: relative; margin: 12px 12px 12px 0; justify-self: end; width: 100%; max-width: 380px; }
+  .hero-figure::before {
+    content: ""; position: absolute; inset: -12px; z-index: 0;
+    border: 1.5px solid rgba(168,189,98,.55); border-radius: 212px 212px 30px 30px;
+  }
+  .hero-figure img {
+    position: relative; z-index: 1; display: block; width: 100%; height: 100%; min-height: 420px; object-fit: cover; object-position: 50% 40%;
+    border-radius: 200px 200px 18px 18px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  }
+  @media (max-width: 960px) { .hero-grid { gap: 36px; } }
+  @media (max-width: 820px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-figure { justify-self: stretch; max-width: none; }
+    .hero-figure::before { display: none; }
+    .hero-figure { margin: 0; } .hero-figure img { height: auto; min-height: 0; aspect-ratio: 16 / 10; border-radius: 18px; object-position: 50% 35%; }
+    }
 
   /* ---------- Sections ---------- */
   section { padding: 80px 0; }
@@ -276,8 +288,8 @@
 
   <!-- ===================== HERO ===================== -->
   <div class="hero">
-    <svg class="hero-sprig" viewBox="0 0 480 620" aria-hidden="true" focusable="false"><defs><linearGradient id="lfg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#A8BD62" stop-opacity=".05"/><stop offset="1" stop-color="#A8BD62" stop-opacity=".22"/></linearGradient></defs><g><path class="st" d="M60 590C120 420 200 250 430 70"/><path class="lf" d="M78.7 539.0C87.6 518.1 120.2 503.4 142.5 506.7C132.6 521.4 101.6 538.9 78.7 539.0Z"/><path class="vn" d="M78.7 539.0Q104.0 525.6 133.5 511.1"/><path class="lf" d="M97.3 493.0C79.6 480.7 72.3 447.3 75.0 428.7C86.7 440.8 101.7 471.8 97.3 493.0Z"/><path class="vn" d="M97.3 493.0Q88.8 467.2 78.2 437.7"/><path class="lf" d="M118.0 447.0C127.7 428.2 159.2 416.9 179.6 421.6C169.4 434.5 139.2 448.6 118.0 447.0Z"/><path class="vn" d="M118.0 447.0Q142.4 436.4 170.9 425.0"/><path class="lf" d="M141.4 400.8C125.9 387.7 122.1 355.8 126.2 338.7C136.1 351.0 147.5 381.3 141.4 400.8Z"/><path class="vn" d="M141.4 400.8Q135.8 375.8 128.5 347.3"/><path class="lf" d="M168.1 354.4C178.9 338.2 208.7 331.0 226.9 337.3C216.3 348.1 187.4 358.0 168.1 354.4Z"/><path class="vn" d="M168.1 354.4Q191.5 347.1 218.7 339.5"/><path class="lf" d="M198.8 307.8C186.1 294.3 186.0 264.9 191.6 249.8C199.3 262.0 206.4 290.7 198.8 307.8Z"/><path class="vn" d="M198.8 307.8Q196.3 284.6 192.7 257.9"/><path class="lf" d="M233.9 261.0C245.1 247.9 272.2 244.7 287.6 252.2C277.1 260.6 250.4 266.2 233.9 261.0Z"/><path class="vn" d="M233.9 261.0Q255.3 257.1 280.0 253.3"/><path class="lf" d="M273.9 213.8C264.6 200.9 267.6 175.8 273.9 163.5C279.2 174.7 282.2 200.0 273.9 213.8Z"/><path class="vn" d="M273.9 213.8Q274.3 193.7 274.0 170.5"/><path class="lf" d="M319.6 166.3C330.4 156.4 353.6 156.5 365.9 164.4C356.1 170.4 333.1 172.4 319.6 166.3Z"/><path class="vn" d="M319.6 166.3Q338.1 165.2 359.4 164.6"/><path class="lf" d="M365.4 123.7C359.0 112.4 363.7 92.5 369.9 83.1C373.1 92.7 373.3 113.3 365.4 123.7Z"/><path class="vn" d="M365.4 123.7Q367.5 107.5 369.4 88.8"/><path class="lf" d="M430.0 70.0C432.7 57.4 449.0 49.5 461.0 51.7C457.2 60.5 442.4 70.8 430.0 70.0Z"/><path class="vn" d="M430.0 70.0Q442.3 62.5 456.7 54.2"/><path class="st" d="M161.88992000000002 364.74816000000004C201.88992000000002 324.74816000000004 246.88992000000002 316.74816000000004 291.88992 322.74816000000004"/><path class="lf" d="M199.1 336.9C194.6 324.3 202.8 304.8 210.8 296.4C212.4 306.7 209.0 327.7 199.1 336.9Z"/><path class="vn" d="M199.1 336.9Q204.1 320.8 209.3 302.1"/><path class="lf" d="M231.6 324.8C243.6 323.3 259.1 334.4 263.5 345.6C254.1 345.0 237.7 335.3 231.6 324.8Z"/><path class="vn" d="M231.6 324.8Q244.5 332.9 259.1 342.6"/><path class="lf" d="M264.9 321.0C266.3 310.3 279.5 299.4 288.3 296.3C285.7 304.3 275.4 318.1 264.9 321.0Z"/><path class="vn" d="M264.9 321.0Q274.5 311.3 285.1 299.8"/><path class="lf" d="M291.9 322.7C302.8 315.9 319.9 322.0 326.7 332.2C317.7 335.5 300.0 332.2 291.9 322.7Z"/><path class="vn" d="M291.9 322.7Q305.8 326.3 321.8 330.8"/></g></svg>
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
       <div class="eyebrow">Year-end giving 2026</div>
       <h1>For every student, every year.</h1>
       <p class="lede">The WIS Annual Fund is how families, alumni, faculty, staff and friends invest in every WIS student, every year. Gifts made by December 31 count toward your 2026 taxes — the first year under new federal giving rules.</p>
@@ -286,6 +298,10 @@
         <a class="btn btn-outline" href="#tax">What changed in 2026</a>
       </div>
       <p class="deadline">Online gifts count for 2026 through 11:59 pm on December 31. Mailed checks must be postmarked by December 31.</p>
+      </div>
+      <figure class="hero-figure">
+        <img src="assets/hero-students.jpg" width="900" height="1125" alt="Two WIS Middle School students building a project together in a maker lab">
+      </figure>
     </div>
   </div>
 
@@ -524,7 +540,7 @@
     </div>
     <div>
       <p>Questions about your gift? <a href="mailto:advancement@wis.edu">advancement@wis.edu</a></p>
-      <p><span class="ph">[phone]</span></p>
+      <p><a href="tel:+12022431693">202-243-1693</a></p>
     </div>
   </div>
 </footer>
