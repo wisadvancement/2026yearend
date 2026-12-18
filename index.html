@@ -157,17 +157,30 @@
   .sb-kicker { font-family: "Poppins", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--green-light); margin-bottom: 6px; }
   .sb-amount { font-family: "Poppins", sans-serif; font-size: clamp(36px, 5vw, 50px); font-weight: 700; line-height: 1.05; }
   .sb-note { font-size: 13.5px; opacity: .7; margin: 10px 0 0; line-height: 1.45; }
-  .sb-stats { display: grid; grid-template-columns: 1fr 1fr; }
-  .sb-stat { display: flex; gap: 14px; align-items: center; padding: 20px 24px; border-left: 1px solid rgba(250,247,242,.12); }
-  .sb-stat:nth-child(-n+2) { border-bottom: 1px solid rgba(250,247,242,.12); }
-  .sb-icon { width: 44px; height: 44px; border-radius: 50%; background: rgba(168,189,98,.16); display: grid; place-items: center; flex: none; }
-  .sb-icon svg, .hl-icon svg { width: 22px; height: 22px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sb-areas { padding: 28px 32px; border-left: 1px solid rgba(250,247,242,.12); }
+  .sb-areas-title { font-family: "Poppins", sans-serif; font-size: 16px; font-weight: 600; margin: 0 0 16px; }
+  .sb-areas-title span { color: var(--green-light); }
+  .area-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 18px; margin: 0; padding: 0; list-style: none; }
+  .area-grid li { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.25; }
+  .sb-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(168,189,98,.16); display: grid; place-items: center; flex: none; }
+  .sb-icon svg, .hl-icon svg, .aid-icon svg { width: 19px; height: 19px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .sb-icon svg { stroke: var(--green-light); }
-  .sb-num { font-family: "Poppins", sans-serif; font-size: 28px; font-weight: 700; line-height: 1.1; display: block; }
-  .sb-label { font-size: 14.5px; opacity: .8; line-height: 1.35; display: block; }
-  .sb-label b { color: var(--green-light); font-weight: 600; opacity: 1; }
-  @media (max-width: 860px) { .scoreboard { grid-template-columns: 1fr; } .sb-stat:first-child, .sb-stat:nth-child(2) { border-top: 1px solid rgba(250,247,242,.12); } }
-  @media (max-width: 520px) { .sb-stats { grid-template-columns: 1fr; } .sb-stat { border-left: 0; border-bottom: 1px solid rgba(250,247,242,.12); } .sb-stat:last-child { border-bottom: 0; } }
+  @media (max-width: 860px) { .scoreboard { grid-template-columns: 1fr; } .sb-areas { border-left: 0; border-top: 1px solid rgba(250,247,242,.12); } .area-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 460px) { .area-grid { grid-template-columns: 1fr; } }
+
+  .aid {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center;
+    background: var(--green-tint); border-left: 5px solid var(--green); border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 24px 28px; margin-bottom: 40px;
+  }
+  .aid-big { font-family: "Poppins", sans-serif; font-size: 52px; font-weight: 700; color: var(--navy); line-height: 1; }
+  .aid h3 { font-size: 20px; margin: 0 0 4px; }
+  .aid p { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.5; }
+  .aid-figs { display: flex; gap: 22px; }
+  .aid-fig { text-align: center; }
+  .aid-fig b { display: block; font-family: "Poppins", sans-serif; font-size: 24px; color: var(--green-dark); line-height: 1.1; }
+  .aid-fig span { font-size: 13px; color: var(--muted); }
+  @media (max-width: 760px) { .aid { grid-template-columns: 1fr; gap: 14px; } .aid-figs { justify-content: flex-start; } }
 
   .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
   .hl { display: flex; gap: 14px; align-items: flex-start; }
@@ -347,19 +360,39 @@
       <div class="sec-head">
         <div class="eyebrow">2026–27 first-half report</div>
         <h2>What your gifts have done since July</h2>
-        <p>The Annual Fund reaches all 903 WIS students, from 114 countries, on both campuses. Here’s the first half at a glance.</p>
+        <p>The Annual Fund reaches all 901 WIS students, from 114 countries, on both campuses. Here’s the first half at a glance.</p>
       </div>
       <div class="scoreboard">
         <div class="sb-total">
           <span class="sb-kicker">Raised since July 1</span>
           <span class="sb-amount">$748,035</span>
-          <p class="sb-note">Annual Fund, Fund-A-Student and gala gifts and pledges, as of December 16. Parent participation as of November 30.</p>
+          <p class="sb-note">Annual Fund, Fund-A-Student and gala gifts and pledges, as of December 16.</p>
         </div>
-        <div class="sb-stats">
-          <div class="sb-stat"><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg></span><span><span class="sb-num">555</span><span class="sb-label">donors so far · <b>+146</b> vs. last year</span></span></div>
-          <div class="sb-stat"><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></span><span><span class="sb-num">57%</span><span class="sb-label">of parents have given · <b>up from 46%</b></span></span></div>
-          <div class="sb-stat"><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></span><span><span class="sb-num">84</span><span class="sb-label">faculty and staff donors</span></span></div>
-          <div class="sb-stat"><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/></svg></span><span><span class="sb-num">415</span><span class="sb-label">of last year’s donors already back</span></span></div>
+        <div class="sb-areas">
+          <p class="sb-areas-title">Every Annual Fund dollar goes to work <span>across WIS</span></p>
+          <ul class="area-grid">
+            <li><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.5 2.5-1.3 4h-4.4l-1.3-4z"/><path d="M12 3v4.5M15.5 10l4.3-1.6M14.2 14l2.6 3.6M9.8 14l-2.6 3.6M8.5 10L4.2 8.4"/></svg></span>Athletics and Wellness</li>
+            <li><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7.5" r="2.5"/><circle cx="16" cy="7.5" r="2.5"/><path d="M3.5 19v-2.5A3.5 3.5 0 0 1 7 13h2a3.5 3.5 0 0 1 3.5 3.5V19"/><path d="M11.5 19v-2.5A3.5 3.5 0 0 1 15 13h2a3.5 3.5 0 0 1 3.5 3.5V19"/></svg></span>Community Enrichment</li>
+            <li><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg></span>Environment and Sustainability</li>
+            <li><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg></span>Facilities and Technology</li>
+            <li><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="9" r="2.5"/><path d="M2.5 20v-1.5A4 4 0 0 1 6.5 14.5h1A4 4 0 0 1 11.5 18.5V20"/><path d="M10 4h11v10h-6"/><path d="M13 9l3-2"/></svg></span>Faculty Development</li>
+            <li><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v5"/></svg></span>Financial Aid</li>
+            <li><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h9v7H7l-3 3v-3H3z"/><path d="M12 9h9v7h-1v3l-3-3h-5z"/><path d="M6 8.5h3M15 12.5h3"/></svg></span>Language Programs</li>
+            <li><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span>Service Learning</li>
+            <li><span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5S14 15 15.5 15H18a3 3 0 0 0 3-3c0-5-4-9-9-9z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span>Visual and Performing Arts</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="aid">
+        <div class="aid-big">144</div>
+        <div>
+          <h3>students receive financial aid this year</h3>
+          <p>WIS awards $5.5 million in need-based aid — and every Annual Fund gift helps make it possible.</p>
+        </div>
+        <div class="aid-figs">
+          <div class="aid-fig"><b>1 in 6</b><span>students</span></div>
+          <div class="aid-fig"><b>$38K+</b><span>average grant</span></div>
         </div>
       </div>
 
